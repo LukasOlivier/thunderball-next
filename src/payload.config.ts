@@ -6,7 +6,8 @@ import path from "path";
 import { buildConfig } from "payload";
 import sharp from "sharp";
 import { fileURLToPath } from "url";
-import { Matches, Teams } from "./collections/schedule";
+import { featureIconOptions } from "./components/feature-icons";
+import { Matches, Poules, Teams, PlayFields } from "./collections/schedule";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -15,7 +16,19 @@ export default buildConfig({
     locales: ["en", "nl"],
     defaultLocale: "nl",
   },
-  admin: { user: "users", importMap: { baseDir: dirname } },
+  admin: {
+    user: "users",
+    importMap: { baseDir: dirname },
+    components: {
+      views: {
+        scores: {
+          Component: "/components/ScoresView#default",
+          path: "/scores",
+        },
+      },
+      afterNavLinks: ["/components/ScoresLink#default"],
+    },
+  },
   editor: lexicalEditor(),
   i18n: {
     fallbackLanguage: "nl",
@@ -30,6 +43,8 @@ export default buildConfig({
   collections: [
     Teams,
     Matches,
+    Poules,
+    PlayFields,
     {
       slug: "users",
       labels: { singular: "Gebruiker", plural: "Gebruikers" },
@@ -42,7 +57,12 @@ export default buildConfig({
       access: { read: () => true },
       upload: true,
       fields: [
-        { name: "alt", type: "text", label: "Alternatieve tekst", required: true },
+        {
+          name: "alt",
+          type: "text",
+          label: "Alternatieve tekst",
+          required: true,
+        },
       ],
     },
     {
@@ -84,13 +104,30 @@ export default buildConfig({
           label: "Facebook-URL",
           defaultValue: "https://fb.me/e/5qUhkqeeo",
         },
-        { name: "showDisclaimer", type: "checkbox", label: "Disclaimer tonen" },
+        {
+          name: "showDisclaimer",
+          type: "checkbox",
+          label:
+            "Toon disclaimer: 'Let op: Dit schema kan nog wijzigen zolang de inschrijvingen open zijn.'",
+        },
         {
           name: "features",
           type: "array",
-          label: "Kenmerken",
-          maxRows: 3,
+          label: "Praktische info",
           fields: [
+            {
+              name: "icon",
+              type: "select",
+              label: "Icoon",
+              options: featureIconOptions,
+              admin: {
+                components: {
+                  Field: "/components/FeatureIconPicker#FeatureIconPicker",
+                },
+              },
+              defaultValue: "football",
+              required: true,
+            },
             { name: "title", type: "text", label: "Titel", required: true },
             {
               name: "description",
@@ -101,16 +138,19 @@ export default buildConfig({
           ],
           defaultValue: [
             {
+              icon: "football",
               title: "Spelregels",
               description:
                 "Iedere ploeg bestaat uit minimaal 5 en maximaal 8 spelers. Deelnemers moeten minimaal 16 jaar oud zijn.",
             },
             {
+              icon: "trophy",
               title: "Competities",
               description:
                 "Er worden afzonderlijke competities georganiseerd voor mannen en vrouwen.",
             },
             {
+              icon: "beer",
               title: "Voor supporters",
               description:
                 "Ook supporters maken kans op prijzen! Er is een beker voor de meest enthousiaste supportersgroep en een zuipbeker voor de dorstigste ploeg.",

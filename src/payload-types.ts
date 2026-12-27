@@ -69,6 +69,8 @@ export interface Config {
   collections: {
     teams: Team;
     matches: Match;
+    poules: Poule;
+    playFields: PlayField;
     users: User;
     media: Media;
     sponsors: Sponsor;
@@ -81,6 +83,8 @@ export interface Config {
   collectionsSelect: {
     teams: TeamsSelect<false> | TeamsSelect<true>;
     matches: MatchesSelect<false> | MatchesSelect<true>;
+    poules: PoulesSelect<false> | PoulesSelect<true>;
+    playFields: PlayFieldsSelect<false> | PlayFieldsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     sponsors: SponsorsSelect<false> | SponsorsSelect<true>;
@@ -134,7 +138,6 @@ export interface UserAuthOperations {
 export interface Team {
   id: number;
   name: string;
-  points: number;
   updatedAt: string;
   createdAt: string;
 }
@@ -147,15 +150,36 @@ export interface Match {
   /**
    * Bijvoorbeeld 9u35
    */
-  time: string;
+  time?: string | null;
+  slot?: number | null;
   pool: string;
-  team1: number | Team;
-  team2: number | Team;
+  team1?: (number | null) | Team;
+  team2?: (number | null) | Team;
   /**
    * Bijvoorbeeld 2-1
    */
   score?: string | null;
   field?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "poules".
+ */
+export interface Poule {
+  id: number;
+  name: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "playFields".
+ */
+export interface PlayField {
+  id: number;
+  name: string;
   updatedAt: string;
   createdAt: string;
 }
@@ -251,6 +275,14 @@ export interface PayloadLockedDocument {
         value: number | Match;
       } | null)
     | ({
+        relationTo: 'poules';
+        value: number | Poule;
+      } | null)
+    | ({
+        relationTo: 'playFields';
+        value: number | PlayField;
+      } | null)
+    | ({
         relationTo: 'users';
         value: number | User;
       } | null)
@@ -310,7 +342,6 @@ export interface PayloadMigration {
  */
 export interface TeamsSelect<T extends boolean = true> {
   name?: T;
-  points?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -320,11 +351,30 @@ export interface TeamsSelect<T extends boolean = true> {
  */
 export interface MatchesSelect<T extends boolean = true> {
   time?: T;
+  slot?: T;
   pool?: T;
   team1?: T;
   team2?: T;
   score?: T;
   field?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "poules_select".
+ */
+export interface PoulesSelect<T extends boolean = true> {
+  name?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "playFields_select".
+ */
+export interface PlayFieldsSelect<T extends boolean = true> {
+  name?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -435,6 +485,18 @@ export interface Site {
   showDisclaimer?: boolean | null;
   features?:
     | {
+        icon:
+          | 'football'
+          | 'trophy'
+          | 'beer'
+          | 'calendar'
+          | 'team'
+          | 'time'
+          | 'location'
+          | 'info'
+          | 'award'
+          | 'shield'
+          | 'star';
         title: string;
         description: string;
         id?: string | null;
@@ -459,6 +521,7 @@ export interface SiteSelect<T extends boolean = true> {
   features?:
     | T
     | {
+        icon?: T;
         title?: T;
         description?: T;
         id?: T;

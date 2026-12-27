@@ -1,0 +1,55 @@
+.ws { --line: var(--theme-elevation-100); --soft: var(--theme-elevation-50); --muted: var(--theme-elevation-500); }
+.ws button, .ws input, .ws select { font: inherit; color: var(--theme-text); }
+.ws button { cursor: pointer; }
+.ws-bar { position: sticky; top: var(--app-header-height, 0px); z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 0; background: var(--theme-bg); }
+.ws-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 10px; background: var(--soft); }
+.ws-tabs button { border: 0; border-radius: 7px; padding: 6px 16px; background: transparent; }
+.ws-tabs button[aria-pressed='true'] { background: var(--theme-bg); box-shadow: 0 1px 3px rgb(0 0 0 / 0.15); font-weight: 600; }
+.ws-status { margin-left: auto; color: var(--muted); }
+.ws-button { border: 1px solid var(--theme-elevation-150); border-radius: 8px; padding: 8px 14px; background: var(--theme-bg); }
+.ws .ws-primary { border-color: var(--theme-text); background: var(--theme-text); color: var(--theme-bg); }
+.ws-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(560px, 100%), 1fr)); gap: 24px; margin: 12px 0 48px; align-items: start; }
+.ws-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--theme-bg); }
+.ws-card header { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 16px; background: var(--soft); }
+.ws-card h3 { margin: 0; }
+.ws-card header span { color: var(--muted); font-size: 12px; }
+.ws-scroll { overflow-x: auto; }
+.ws table { width: 100%; border-collapse: collapse; }
+.ws th { padding: 8px; text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.ws td { border-top: 1px solid var(--line); }
+.ws-matches { min-width: 540px; table-layout: fixed; }
+.ws-matches td { padding: 4px; }
+.ws-matches input, .ws-matches select { width: 100%; height: 34px; padding: 0 6px; border: 1px solid transparent; border-radius: 6px; background: transparent; text-overflow: ellipsis; }
+.ws-matches select { appearance: none; }
+.ws-matches input:hover, .ws-matches select:hover { border-color: var(--theme-elevation-200); }
+.ws-matches input:focus, .ws-matches select:focus { outline: 2px solid var(--theme-success-500); outline-offset: -2px; }
+.ws-time { width: 68px; }
+.ws-field { width: 76px; }
+.ws-remove { width: 36px; }
+.ws th.ws-team1, .ws td.ws-team1 select { text-align: right; text-align-last: right; }
+.ws th.ws-score { width: 72px; text-align: center; }
+.ws .ws-score input { text-align: center; font-weight: 700; background: var(--soft); }
+.ws-remove button { border: 0; background: transparent; color: var(--muted); font-size: 18px; opacity: 0.4; }
+.ws-remove button:hover, .ws-remove button:focus { opacity: 1; color: var(--theme-error-500); }
+.ws-add { width: 100%; border: 0; border-top: 1px solid var(--line); padding: 10px; background: transparent; color: var(--muted); }
+.ws .ws-standings { border-top: 8px solid var(--soft); }
+.ws-standings th, .ws-standings td { padding: 8px 16px; }
+.ws-standings th:first-child, .ws-standings td:first-child { width: 48px; }
+.ws-standings th:nth-child(n+3), .ws-standings td:nth-child(n+3) { width: 64px; text-align: right; }
+.ws-top td:first-child { box-shadow: inset 3px 0 var(--theme-success-500); }
+.ws-card header { gap: 12px; }
+.ws-card header h3 { margin-right: auto; }
+.ws .ws-score input[aria-invalid='true'] { border-color: var(--theme-error-500); background: var(--theme-error-100); }
+.ws .ws-error td, .ws .ws-warning td { border-top: 0; padding: 0 12px 8px; font-size: 12px; text-align: center; color: var(--theme-error-500); }
+.ws .ws-warning td { color: var(--theme-warning-600); }
+.ws-list { list-style: none; margin: 0; padding: 0; }
+.ws-list li, .ws-new { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 16px; border-top: 1px solid var(--line); }
+.ws-list input, .ws-new input { flex: 1; height: 36px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; background: transparent; }
+.ws-list small { color: var(--muted); }
+.ws .ws-add:disabled { cursor: default; opacity: 0.4; }
+.ws-issues { margin-top: 12px; }
+.ws-issues summary { padding: 12px 16px; cursor: pointer; font-weight: 600; }
+.ws-has-issues { border-color: var(--theme-warning-500); }
+.ws-has-issues summary { color: var(--theme-warning-600); }
+.ws-issues ul { max-height: 320px; overflow-y: auto; }
+.ws .ws-flagged td:first-child { box-shadow: inset 3px 0 var(--theme-warning-500); }

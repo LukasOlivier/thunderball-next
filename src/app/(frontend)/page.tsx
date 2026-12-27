@@ -1,10 +1,6 @@
-import { AiFillTrophy } from 'react-icons/ai'
-import { BiFootball } from 'react-icons/bi'
-import { IoBeerOutline } from 'react-icons/io5'
+import { featureIcons } from '../../components/feature-icons'
 import Sponsors from './Sponsors'
 import { getSite } from './data'
-
-const icons = [BiFootball, AiFillTrophy, IoBeerOutline]
 
 export default async function Home() {
   const site: any = await getSite()
@@ -28,7 +24,7 @@ export default async function Home() {
           <h2 className="mb-6 text-3xl font-bold text-primary md:text-4xl">Praktische Informatie</h2>
           <div className="grid gap-8 text-center md:grid-cols-3">
             {site.features?.map((f: any, i: number) => {
-              const Icon = icons[i % icons.length]
+              const Icon = featureIcons[f.icon as keyof typeof featureIcons] ?? featureIcons.football
               return (
                 <div key={f.id ?? i} className="rounded-2xl bg-white p-8 shadow-sm transition hover:-translate-y-2 hover:shadow-md">
                   <Icon className="mx-auto mb-4 text-5xl text-primary" />

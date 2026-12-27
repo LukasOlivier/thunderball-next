@@ -1,6 +1,7 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { useEffect, useState } from 'react'
 
 type Row = Record<string, string>
 
@@ -11,37 +12,25 @@ const minutes = (time: string) => {
   return m ? Number(m[1]) * 60 + Number(m[2] ?? 0) : 0
 }
 
-export default function Schedule() {
-  const [rows, setRows] = useState<Row[] | null>(null)
-  const [error, setError] = useState('')
+export default function Schedule({ initialRows }: { initialRows: Row[] }) {
+  const router = useRouter()
+  const [rows, setRows] = useState(initialRows)
   const [pool, setPool] = useState('Alle')
   const [live, setLive] = useState(false)
 
-  const load = useCallback(async () => {
-    try {
-      const res = await fetch('/api/sheet', { cache: 'no-store' })
-      if (!res.ok) throw new Error()
-      const [header = [], ...values]: string[][] = (await res.json()).values ?? []
-      setRows(values.map((v) => Object.fromEntries(header.map((h, i) => [h, v[i] ?? '']))))
-      setError('')
-    } catch {
-      setError('Het schema kon niet geladen worden. Herlaad de pagina.')
-    }
-  }, [])
+  useEffect(() => {
+    setRows(initialRows)
+  }, [initialRows])
 
   useEffect(() => {
     setPool(new URLSearchParams(window.location.search).get('pool') ?? 'Alle')
-    load()
-  }, [load])
+  }, [])
 
   useEffect(() => {
     if (!live) return
-    const id = setInterval(load, 10000)
+    const id = setInterval(() => router.refresh(), 10000)
     return () => clearInterval(id)
-  }, [live, load])
-
-  if (error && !rows) return <p className="text-red-700">{error}</p>
-  if (!rows) return <p>Laden…</p>
+  }, [live, router])
 
   const matches = rows.filter((r) => r.Time).sort((a, b) => minutes(a.Time) - minutes(b.Time))
   const points = new Map(rows.filter((r) => r.Ploegnaam).map((r) => [r.Ploegnaam.toLowerCase(), r['Totaal Punten']]))
