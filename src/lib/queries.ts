@@ -2,9 +2,10 @@ import config from '@payload-config'
 import { getPayload } from 'payload'
 import { cache } from 'react'
 import { populated, relationId } from './relations'
-import { isPoule } from './tournament/sections'
+import { isPoule, sectionOf } from './tournament/sections'
 import { standings } from './tournament/standings'
 import { timeToMinutes } from './tournament/time'
+import type { MatchResult } from './tournament/types'
 
 export type ScheduleTeam = { id: number; name: string }
 
@@ -18,11 +19,13 @@ export type ScheduleMatch = {
   field: string
 }
 
+export type TeamStanding = { pool: string; position: number; points: number }
+
 export type Schedule = {
   /** Every match with a time, in playing order. */
   matches: ScheduleMatch[]
-  /** Points from the poule stage by team id. */
-  points: Record<string, number>
+  /** Position and points in the poule stage by team id. */
+  standings: Record<string, TeamStanding>
 }
 
 /** Cached per request, because both the layout and the pages need it. */
@@ -46,13 +49,13 @@ export async function getSchedule(): Promise<Schedule> {
   const payload = await getPayload({ config })
   const { docs } = await payload.find({ collection: 'matches', depth: 1, pagination: false })
 
-  const results = docs
-    .filter((match) => isPoule(match.pool))
-    .map((match) => ({
-      team1: relationId(match.team1),
-      team2: relationId(match.team2),
-      score: match.score ?? '',
-    }))
+  const poules = new Map<string, MatchResult[]>()
+  for (const match of docs.filter((match) => isPoule(match.pool))) {
+    const pool = sectionOf(match.pool)
+    const results = poules.get(pool) ?? []
+    results.push({ team1: relationId(match.team1), team2: relationId(match.team2), score: match.score ?? '' })
+    poules.set(pool, results)
+  }
 
   return {
     matches: docs
@@ -67,6 +70,10 @@ export async function getSchedule(): Promise<Schedule> {
         field: match.field ?? '',
       }))
       .sort((a, b) => timeToMinutes(a.time) - timeToMinutes(b.time)),
-    points: Object.fromEntries(standings(results).map(({ team, points }) => [team, points])),
+    standings: Object.fromEntries(
+      [...poules].flatMap(([pool, results]) =>
+        standings(results).map(({ team, points }, i) => [team, { pool, position: i + 1, points }]),
+      ),
+    ),
   }
 }
