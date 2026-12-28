@@ -1,12 +1,13 @@
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
+import { iconField, payloadIconPicker } from "payload-icon-picker";
 import { nl } from "payload/i18n/nl";
 import path from "path";
 import { buildConfig } from "payload";
 import sharp from "sharp";
 import { fileURLToPath } from "url";
-import { featureIconOptions } from "./components/feature-icons";
+import { defaultFeatureIcons } from "./lib/feature-icon-data";
 import { Matches, Poules, Teams, PlayFields } from "./collections/schedule";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -115,19 +116,14 @@ export default buildConfig({
           type: "array",
           label: "Praktische info",
           fields: [
-            {
+            iconField({
               name: "icon",
-              type: "select",
               label: "Icoon",
-              options: featureIconOptions,
-              admin: {
-                components: {
-                  Field: "/components/FeatureIconPicker#FeatureIconPicker",
-                },
-              },
-              defaultValue: "football",
               required: true,
-            },
+              displayMode: "drawer",
+              closeOnSelect: true,
+              admin: { position: "main" },
+            }),
             { name: "title", type: "text", label: "Titel", required: true },
             {
               name: "description",
@@ -138,19 +134,19 @@ export default buildConfig({
           ],
           defaultValue: [
             {
-              icon: "football",
+              icon: defaultFeatureIcons.football,
               title: "Spelregels",
               description:
                 "Iedere ploeg bestaat uit minimaal 5 en maximaal 8 spelers. Deelnemers moeten minimaal 16 jaar oud zijn.",
             },
             {
-              icon: "trophy",
+              icon: defaultFeatureIcons.trophy,
               title: "Competities",
               description:
                 "Er worden afzonderlijke competities georganiseerd voor mannen en vrouwen.",
             },
             {
-              icon: "beer",
+              icon: defaultFeatureIcons.beer,
               title: "Voor supporters",
               description:
                 "Ook supporters maken kans op prijzen! Er is een beker voor de meest enthousiaste supportersgroep en een zuipbeker voor de dorstigste ploeg.",
@@ -180,6 +176,10 @@ export default buildConfig({
     },
   ],
   plugins: [
+    payloadIconPicker({
+      iconPackProviderPath:
+        "/components/FeatureIconPackProvider#FeatureIconPackProvider",
+    }),
     vercelBlobStorage({
       collections: { media: true },
       token: process.env.BLOB_READ_WRITE_TOKEN,

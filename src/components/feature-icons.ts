@@ -26,18 +26,4 @@ export const featureIcons = {
   star: BiStar,
 } as const;
 
-type FeatureIcon = keyof typeof featureIcons;
-
-export const featureIconOptions: { label: string; value: FeatureIcon }[] = [
-  { label: "Voetbal", value: "football" },
-  { label: "Trofee", value: "trophy" },
-  { label: "Bier", value: "beer" },
-  { label: "Kalender", value: "calendar" },
-  { label: "Team", value: "team" },
-  { label: "Tijd", value: "time" },
-  { label: "Locatie", value: "location" },
-  { label: "Informatie", value: "info" },
-  { label: "Award", value: "award" },
-  { label: "Schild", value: "shield" },
-  { label: "Ster", value: "star" },
-];
+export type FeatureIconName = keyof typeof featureIcons;

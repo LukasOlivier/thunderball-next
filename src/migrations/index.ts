@@ -1,5 +1,6 @@
 import * as migration_20261227_093312_initial from './20261227_093312_initial';
 import * as migration_20261227_154656_add_feature_icon from './20261227_154656_add_feature_icon';
+import * as migration_20261227_170100_migrate_feature_icon_to_json from './20261227_170100_migrate_feature_icon_to_json';
 
 export const migrations = [
   {
@@ -11,5 +12,10 @@ export const migrations = [
     up: migration_20261227_154656_add_feature_icon.up,
     down: migration_20261227_154656_add_feature_icon.down,
     name: '20261227_154656_add_feature_icon'
+  },
+  {
+    up: migration_20261227_170100_migrate_feature_icon_to_json.up,
+    down: migration_20261227_170100_migrate_feature_icon_to_json.down,
+    name: '20261227_170100_migrate_feature_icon_to_json',
   },
 ];

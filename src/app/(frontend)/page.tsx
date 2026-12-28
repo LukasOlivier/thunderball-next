@@ -1,4 +1,4 @@
-import { featureIcons } from '../../components/feature-icons'
+import { IconRenderer } from "payload-icon-picker/client";
 import Sponsors from './Sponsors'
 import { getSite } from './data'
 
@@ -24,10 +24,14 @@ export default async function Home() {
           <h2 className="mb-6 text-3xl font-bold text-primary md:text-4xl">Praktische Informatie</h2>
           <div className="grid gap-8 text-center md:grid-cols-3">
             {site.features?.map((f: any, i: number) => {
-              const Icon = featureIcons[f.icon as keyof typeof featureIcons] ?? featureIcons.football
               return (
                 <div key={f.id ?? i} className="rounded-2xl bg-white p-8 shadow-sm transition hover:-translate-y-2 hover:shadow-md">
-                  <Icon className="mx-auto mb-4 text-5xl text-primary" />
+                  <IconRenderer
+                    className="mx-auto mb-4 text-primary"
+                    color="currentColor"
+                    size={48}
+                    svgString={f.icon?.svg}
+                  />
                   <h3 className="mb-4 text-xl font-semibold text-primary">{f.title}</h3>
                   <p>{f.description}</p>
                 </div>

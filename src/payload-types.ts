@@ -485,18 +485,10 @@ export interface Site {
   showDisclaimer?: boolean | null;
   features?:
     | {
-        icon:
-          | 'football'
-          | 'trophy'
-          | 'beer'
-          | 'calendar'
-          | 'team'
-          | 'time'
-          | 'location'
-          | 'info'
-          | 'award'
-          | 'shield'
-          | 'star';
+        icon: {
+          name: string;
+          svg: string;
+        };
         title: string;
         description: string;
         id?: string | null;
