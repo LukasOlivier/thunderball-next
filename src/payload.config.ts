@@ -33,6 +33,10 @@ export default buildConfig({
       ],
     },
     components: {
+      graphics: {
+        Logo: '/components/Logo#default',
+        Icon: '/components/Icon#default',
+      },
       views: {
         scores: {
           Component: '/components/ScoresView#default',
@@ -103,6 +107,7 @@ export default buildConfig({
       label: 'Website',
       access: { read: () => true },
       fields: [
+        { name: 'heroImage', type: 'upload', relationTo: 'media' },
         { name: 'date', type: 'text', label: 'Datum' },
         { name: 'registrationLink', type: 'text', label: 'Registratielink' },
         {

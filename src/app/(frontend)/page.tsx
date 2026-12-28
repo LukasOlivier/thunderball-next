@@ -5,33 +5,27 @@ import { getSite } from './data'
 
 export default async function Home() {
   const site = await getSite()
-  const storyImage =
-    typeof site.storyImage === 'object' && site.storyImage ? site.storyImage : undefined
+  const heroImage = typeof site.heroImage === 'object' && site.heroImage ? site.heroImage : undefined
+  const storyImage = typeof site.storyImage === 'object' && site.storyImage ? site.storyImage : undefined
   return (
     <main>
-      <section className="relative flex min-h-[90vh] items-center justify-center overflow-hidden px-4 pt-16 text-center">
-        <Image src="/images/hero.webp" alt="" fill sizes="100vw" className="object-cover opacity-30" priority />
-        <Image
-          src="/images/thunderball.webp"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-contain opacity-10"
-        />
-        <div className="relative">
-          {site.date && (
-            <span className="rounded-full bg-secondary px-4 py-1.5 text-sm font-medium text-primary">{site.date}</span>
-          )}
-          <h1 className="title mb-6 mt-4 text-4xl uppercase text-primary md:text-6xl">
-            KSA Izegem<span className="title mt-2 block text-5xl md:text-7xl">Thunderball</span>
-          </h1>
+      <section className="relative flex min-h-[90vh] items-center overflow-hidden bg-[#1d2038] pt-16">
+        <Image src={heroImage?.url ?? '/images/hero.webp'} alt="" fill preload sizes="100vw" className="object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1d2038]/95 via-[#1d2038]/75 to-[#1d2038]/40 md:to-[#1d2038]/15" />
+        <div className="relative flex w-full flex-col items-start gap-6 px-4 py-16 text-secondary md:px-14">
+          <span className="text-sm font-bold uppercase tracking-widest">
+            {site.date ? `${site.date} · ` : ''}KSA Izegem
+          </span>
+          <h1 className="title text-5xl leading-none sm:text-8xl">Thunderball</h1>
+          <p>Verzamel je ploeg van 5 tot 8 spelers en strijd mee voor de beker.</p>
           {site.registrationLink && (
             <a
               href={site.registrationLink}
               target="_blank"
-              className="inline-block rounded-lg bg-primary px-6 py-3 text-lg font-semibold text-secondary hover:text-white"
+              rel="noopener noreferrer"
+              className="inline-block rounded-lg bg-secondary px-8 py-4 text-lg font-bold text-primary transition hover:bg-white"
             >
-              Inschrijven
+              Schrijf je ploeg in
             </a>
           )}
         </div>

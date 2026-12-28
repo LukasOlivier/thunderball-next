@@ -3,6 +3,8 @@
 @tailwind utilities;
 html {
   scroll-behavior: smooth;
+}
+body {
   font-family: var(--font-inter), sans-serif;
 }
 .title {

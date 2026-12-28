@@ -478,6 +478,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface Site {
   id: number;
+  heroImage?: (number | null) | Media;
   date?: string | null;
   registrationLink?: string | null;
   instagramUrl?: string | null;
@@ -505,6 +506,7 @@ export interface Site {
  * via the `definition` "site_select".
  */
 export interface SiteSelect<T extends boolean = true> {
+  heroImage?: T;
   date?: T;
   registrationLink?: T;
   instagramUrl?: T;

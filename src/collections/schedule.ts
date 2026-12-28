@@ -4,7 +4,7 @@ import { knockout, section } from '../components/tournament'
 export const Teams: CollectionConfig = {
   slug: 'teams',
   labels: { singular: 'Ploeg', plural: 'Ploegen' },
-  admin: { useAsTitle: 'name', defaultColumns: ['name'] },
+  admin: { useAsTitle: 'name', defaultColumns: ['name'], hidden: true },
   access: { read: () => true },
   fields: [
     {
@@ -41,6 +41,7 @@ export const Matches: CollectionConfig = {
     ],
   },
   admin: {
+    hidden: true,
     defaultColumns: ['time', 'pool', 'team1', 'team2', 'score', 'field'],
   },
   defaultSort: 'time',
@@ -81,7 +82,7 @@ export const Matches: CollectionConfig = {
 const named = (slug: string, labels: { singular: string; plural: string }): CollectionConfig => ({
   slug,
   labels,
-  admin: { useAsTitle: 'name' },
+  admin: { useAsTitle: 'name', hidden: true },
   access: { read: () => true },
   fields: [{ name: 'name', type: 'text', label: 'Naam', required: true, unique: true }],
 })
