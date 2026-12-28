@@ -1,10 +1,9 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
 import { Alegreya_Sans_SC, Inter } from 'next/font/google'
 import Footer from '@/components/site/Footer'
 import Header from '@/components/site/Header'
 import { getSite } from '@/lib/queries'
-import { populated } from '@/lib/relations'
 import { SITE_URL } from '@/lib/site'
 import './styles.css'
 
@@ -13,17 +12,18 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
 export const dynamic = 'force-dynamic'
 
+export const viewport: Viewport = { themeColor: '#2d3150' }
+
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite()
-  const shareImage = populated(site.shareImage)?.url ?? populated(site.heroImage)?.url ?? '/images/hero.webp'
   return {
     metadataBase: new URL(SITE_URL),
+    applicationName: site.heroTitle,
     title: {
       default: site.siteTitle,
       template: `%s | ${site.siteTitle}`,
     },
     description: site.siteDescription,
-    openGraph: { images: shareImage },
     icons: {
       icon: [
         { url: '/favicon.ico', sizes: '48x48' },
@@ -38,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const site = await getSite()
   return (
-    <html lang="nl">
+    <html lang="nl-BE">
       <body className={`${alegreyaSans.variable} ${inter.variable}`}>
         <Header site={site} />
         {children}

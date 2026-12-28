@@ -1,6 +1,9 @@
 {
   "name": "Thunderball - KSA Izegem",
   "short_name": "Thunderball",
+  "description": "Thunderball is een jaarlijks evenement georganiseerd door KSA Izegem.",
+  "lang": "nl-BE",
+  "start_url": "/",
   "icons": [
     { "src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" },

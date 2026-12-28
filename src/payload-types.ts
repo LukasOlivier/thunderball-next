@@ -216,6 +216,7 @@ export interface User {
 export interface Media {
   id: number;
   alt: string;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -406,6 +407,7 @@ export interface UsersSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -520,6 +522,10 @@ export interface Site {
   footerLinkLabel?: string | null;
   footerLinkUrl?: string | null;
   standingsTitle: string;
+  /**
+   * Leeg: de omschrijving van de website wordt gebruikt.
+   */
+  standingsDescription?: string | null;
   showDisclaimer?: boolean | null;
   disclaimerText?: string | null;
   scheduleTitle?: string | null;
@@ -576,6 +582,7 @@ export interface SiteSelect<T extends boolean = true> {
   footerLinkLabel?: T;
   footerLinkUrl?: T;
   standingsTitle?: T;
+  standingsDescription?: T;
   showDisclaimer?: T;
   disclaimerText?: T;
   scheduleTitle?: T;

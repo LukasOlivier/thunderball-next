@@ -201,9 +201,17 @@ export const Site: GlobalConfig = {
             {
               name: 'standingsTitle',
               type: 'text',
-              label: 'Paginatitel (browsertab)',
+              label: 'Paginatitel',
               required: true,
               defaultValue: 'Tussenstand',
+            },
+            {
+              name: 'standingsDescription',
+              type: 'textarea',
+              label: 'Omschrijving (zoekmachines)',
+              defaultValue:
+                'Bekijk het wedstrijdschema, de uitslagen en de tussenstand van Thunderball, het evenement van KSA Izegem.',
+              admin: { description: 'Leeg: de omschrijving van de website wordt gebruikt.' },
             },
             {
               name: 'showDisclaimer',

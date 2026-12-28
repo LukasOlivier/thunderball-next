@@ -1,4 +1,6 @@
 User-agent: *
-Disallow: 
+Allow: /api/media/
+Disallow: /admin
+Disallow: /api/
 
 Sitemap: https://thunderball.ksaizegem.be/sitemap.xml
