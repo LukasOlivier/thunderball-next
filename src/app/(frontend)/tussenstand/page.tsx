@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
-import Sponsors from '../Sponsors'
-import { getScheduleRows, getSite } from '../data'
+import Sponsors from '@/components/site/Sponsors'
+import { getSchedule, getSite } from '@/lib/queries'
 import Schedule from './Schedule'
 
 export const metadata: Metadata = { title: 'Tussenstand' }
 
 export default async function Page() {
-  const [site, rows] = await Promise.all([getSite(), getScheduleRows()])
+  const [site, schedule] = await Promise.all([getSite(), getSchedule()])
   return (
     <main className="min-h-screen bg-zinc-50 py-24">
       <div className="mx-auto max-w-6xl px-4">
@@ -15,7 +15,7 @@ export default async function Page() {
             Let op: Dit schema kan nog wijzigen zolang de inschrijvingen open zijn.
           </p>
         )}
-        <Schedule initialRows={rows} />
+        <Schedule {...schedule} />
         <Sponsors />
       </div>
     </main>

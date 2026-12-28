@@ -5,7 +5,7 @@ import {
   MigrateUpArgs,
   sql,
 } from "@payloadcms/db-postgres";
-import { featureIcons } from "../components/feature-icons";
+import { featureIcons } from "../lib/feature-icons";
 
 export async function up({ db }: MigrateUpArgs): Promise<void> {
   await db.execute(sql`

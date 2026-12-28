@@ -2,54 +2,61 @@
 
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import type { Schedule as ScheduleData, ScheduleMatch, ScheduleTeam } from '@/lib/queries'
+import { parseScore } from '@/lib/tournament/score'
+import { isPoule } from '@/lib/tournament/sections'
 
-type Row = Record<string, string>
+const ALL_POOLS = 'Alle'
+const REFRESH_INTERVAL = 10_000
+const headings = ['Tijd', 'Pool', 'Team 1', 'Team 2', 'Score', 'Veld']
 
-const stages = ['Kwartfinale', 'Halve finale', 'Finale']
-const rank = (pool: string) =>
-  pool.includes('Halve finale') ? 2 : pool.includes('Kwartfinale') ? 1 : pool.includes('Finale') ? 3 : 0
-const minutes = (time: string) => {
-  const m = time.match(/(\d+)u\s*(\d+)?/)
-  return m ? Number(m[1]) * 60 + Number(m[2] ?? 0) : 0
+function poolRank(pool: string): number {
+  if (pool.includes('Halve finale')) return 2
+  if (pool.includes('Kwartfinale')) return 1
+  if (pool.includes('Finale')) return 3
+  return 0
 }
 
-export default function Schedule({ initialRows }: { initialRows: Row[] }) {
+function poolsOf(matches: ScheduleMatch[]): string[] {
+  const pools = new Set(matches.map((match) => match.pool).filter(Boolean))
+  return [...pools].sort((a, b) => poolRank(a) - poolRank(b) || a.localeCompare(b))
+}
+
+/** Whether each team lost the match. */
+function lostBy(score: string): [boolean, boolean] {
+  const goals = parseScore(score)
+  return goals ? [goals[0] < goals[1], goals[1] < goals[0]] : [false, false]
+}
+
+function TeamCell({ team, points, lost }: { team?: ScheduleTeam; points?: number; lost: boolean }) {
+  return (
+    <td className={`px-4 py-3 ${lost ? 'text-red-800' : ''}`}>
+      {team?.name}
+      {points !== undefined && <span className="ml-2 text-zinc-500">({points} ptn)</span>}
+    </td>
+  )
+}
+
+export default function Schedule({ matches, points }: ScheduleData) {
   const router = useRouter()
-  const searchParams = useSearchParams()
-  const rows = initialRows
-  const pool = searchParams.get('pool') ?? 'Alle'
+  const selected = useSearchParams().get('pool') ?? ALL_POOLS
   const [live, setLive] = useState(false)
 
   useEffect(() => {
     if (!live) return
-    const id = setInterval(() => router.refresh(), 10000)
+    const id = setInterval(() => router.refresh(), REFRESH_INTERVAL)
     return () => clearInterval(id)
   }, [live, router])
 
-  const matches = rows.filter((r) => r.Time).sort((a, b) => minutes(a.Time) - minutes(b.Time))
-  const points = new Map(rows.filter((r) => r.Ploegnaam).map((r) => [r.Ploegnaam.toLowerCase(), r['Totaal Punten']]))
-  const pools = [
-    'Alle',
-    ...[...new Set(matches.map((m) => m.Pool).filter(Boolean))].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b)),
-  ]
-  const shown = pool === 'Alle' ? matches : matches.filter((m) => m.Pool === pool)
-  const knockout = stages.some((s) => pool.toLowerCase().includes(s.toLowerCase()))
-  const showPoints = pool !== 'Alle' && !knockout
+  const showAll = selected === ALL_POOLS
+  const showPoints = !showAll && isPoule(selected)
+  const showLosers = !showAll && !isPoule(selected)
+  const visible = showAll ? matches : matches.filter((match) => match.pool === selected)
 
-  const select = (name: string) => {
-    window.history.replaceState(null, '', `?pool=${encodeURIComponent(name)}`)
-  }
+  const pointsOf = (team?: ScheduleTeam) => (showPoints ? ((team && points[team.id]) ?? 0) : undefined)
 
-  const team = (match: Row, side: 1 | 2) => {
-    const score = match.Uitslag?.match(/(\d+)\s*[-–]\s*(\d+)/)
-    const lost = knockout && score && Number(score[side]) < Number(score[3 - side])
-    const name = match[`Team ${side}`]
-    return (
-      <td className={`px-4 py-3 ${lost ? 'text-red-800' : ''}`}>
-        {name}
-        {showPoints && <span className="ml-2 text-zinc-500">({points.get(name.toLowerCase()) || 0} ptn)</span>}
-      </td>
-    )
+  const selectPool = (pool: string) => {
+    window.history.replaceState(null, '', `?pool=${encodeURIComponent(pool)}`)
   }
 
   return (
@@ -57,6 +64,8 @@ export default function Schedule({ initialRows }: { initialRows: Row[] }) {
       <div className="mb-4 flex items-center justify-between">
         <h2 className="text-xl font-semibold">Planning</h2>
         <button
+          type="button"
+          aria-pressed={live}
           onClick={() => setLive(!live)}
           className={`rounded-md px-4 py-2 text-sm ${live ? 'bg-green-600 text-white' : 'bg-zinc-200'}`}
         >
@@ -64,13 +73,15 @@ export default function Schedule({ initialRows }: { initialRows: Row[] }) {
         </button>
       </div>
       <div className="mb-6 flex gap-1 overflow-x-auto border-b">
-        {pools.map((p) => (
+        {[ALL_POOLS, ...poolsOf(matches)].map((pool) => (
           <button
-            key={p}
-            onClick={() => select(p)}
-            className={`whitespace-nowrap px-4 py-2 text-sm ${p === pool ? 'border-b-2 border-zinc-900 font-medium' : 'text-zinc-600'}`}
+            key={pool}
+            type="button"
+            aria-pressed={pool === selected}
+            onClick={() => selectPool(pool)}
+            className={`whitespace-nowrap px-4 py-2 text-sm ${pool === selected ? 'border-b-2 border-zinc-900 font-medium' : 'text-zinc-600'}`}
           >
-            {p}
+            {pool}
           </button>
         ))}
       </div>
@@ -78,24 +89,27 @@ export default function Schedule({ initialRows }: { initialRows: Row[] }) {
         <table className="w-full whitespace-nowrap text-left">
           <thead className="bg-zinc-50 text-xs text-zinc-500">
             <tr>
-              {['Tijd', 'Pool', 'Team 1', 'Team 2', 'Score', 'Veld'].map((h) => (
-                <th key={h} className="px-4 py-3">
-                  {h}
+              {headings.map((heading) => (
+                <th key={heading} className="px-4 py-3">
+                  {heading}
                 </th>
               ))}
             </tr>
           </thead>
           <tbody className="divide-y">
-            {shown.map((m, i) => (
-              <tr key={i}>
-                <td className="px-4 py-3 font-medium">{m.Time}</td>
-                <td className="px-4 py-3 text-zinc-500">{m.Pool}</td>
-                {team(m, 1)}
-                {team(m, 2)}
-                <td className="px-4 py-3">{m.Uitslag || '—'}</td>
-                <td className="px-4 py-3">{m.Field}</td>
-              </tr>
-            ))}
+            {visible.map((match) => {
+              const [lost1, lost2] = showLosers ? lostBy(match.score) : [false, false]
+              return (
+                <tr key={match.id}>
+                  <td className="px-4 py-3 font-medium">{match.time}</td>
+                  <td className="px-4 py-3 text-zinc-500">{match.pool}</td>
+                  <TeamCell team={match.team1} points={pointsOf(match.team1)} lost={lost1} />
+                  <TeamCell team={match.team2} points={pointsOf(match.team2)} lost={lost2} />
+                  <td className="px-4 py-3">{match.score || '—'}</td>
+                  <td className="px-4 py-3">{match.field}</td>
+                </tr>
+              )
+            })}
           </tbody>
         </table>
       </div>

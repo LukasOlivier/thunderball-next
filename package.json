@@ -8,12 +8,13 @@
     "start": "next start",
     "payload": "payload",
     "format": "prettier --write .",
-    "lint": "eslint . --ext .ts,.tsx,.js,.jsx",
-    "lint:fix": "eslint . --ext .ts,.tsx,.js,.jsx --fix",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "tsc --noEmit",
     "ci": "payload migrate && next build"
   },
   "dependencies": {
-    "@payloadcms/db-vercel-postgres": "3.96.0",
+    "@payloadcms/db-postgres": "3.96.0",
     "@payloadcms/next": "3.96.0",
     "@payloadcms/richtext-lexical": "3.96.0",
     "@payloadcms/storage-vercel-blob": "3.96.0",

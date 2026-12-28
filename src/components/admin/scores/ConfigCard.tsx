@@ -1,20 +1,19 @@
 'use client'
 
 import { useState } from 'react'
-
-export type Option = { id?: string; name: string }
+import type { Option } from './types'
 
 type Props = {
   title: string
   items: Option[]
-  used: (item: Option) => boolean
+  isUsed: (item: Option) => boolean
   onAdd: (name: string) => void
   onRemove: (item: Option) => void
   onRename?: (item: Option, name: string) => void
   nextName?: string
 }
 
-export default function Config({ title, items, used, onAdd, onRemove, onRename, nextName }: Props) {
+export default function ConfigCard({ title, items, isUsed, onAdd, onRemove, onRename, nextName }: Props) {
   const [name, setName] = useState('')
 
   const add = () => {
@@ -45,7 +44,7 @@ export default function Config({ title, items, used, onAdd, onRemove, onRename, 
             ) : (
               <span>{item.name}</span>
             )}
-            {used(item) ? (
+            {isUsed(item) ? (
               <small>in gebruik</small>
             ) : (
               item.id && (
