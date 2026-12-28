@@ -7,7 +7,30 @@ html {
 body {
   font-family: var(--font-inter), sans-serif;
 }
-.title {
-  font-family: var(--font-alegreya-sans-sc), serif;
+.title,
+h1,
+h2,
+h3 {
+  font-family: var(--font-alegreya-sans), sans-serif;
   font-weight: 800;
+  font-variant-numeric: lining-nums;
+}
+::selection {
+  background-color: theme('colors.primary');
+  color: theme('colors.secondary');
+}
+/* Inverted on navy backgrounds */
+header ::selection,
+footer ::selection,
+.on-dark ::selection,
+.bg-primary::selection,
+.bg-primary ::selection {
+  background-color: theme('colors.secondary');
+  color: theme('colors.primary');
+}
+/* Cream elements inside a navy area, like the hero button */
+.bg-secondary::selection,
+.bg-secondary ::selection {
+  background-color: theme('colors.primary');
+  color: theme('colors.secondary');
 }

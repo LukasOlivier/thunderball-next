@@ -1,5 +1,6 @@
 'use client'
 
+import Bolt from '@/components/site/Bolt'
 import type { Schedule, ScheduleTeam } from '@/lib/queries'
 import { parseScore } from '@/lib/tournament/score'
 import type { Site } from '@/payload-types'
@@ -58,7 +59,8 @@ export default function MyTeam({ matches, standings, labels }: Schedule & { labe
       </select>
 
       {next && (
-        <div className="mt-4 rounded-xl bg-primary p-5 text-white md:max-w-sm">
+        <div className="relative mt-4 overflow-hidden rounded-xl bg-primary p-5 text-white md:max-w-sm">
+          <Bolt className="pointer-events-none absolute -right-3 -top-3 h-32 w-32 rotate-6 text-secondary/10" />
           <p className="text-sm">{labels.nextMatchLabel}</p>
           <p className="text-3xl font-bold">
             {[next.time, fieldName(next.field, labels.fieldHeading)].filter(Boolean).join(' · ')}

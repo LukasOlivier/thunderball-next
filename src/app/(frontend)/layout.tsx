@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
-import { Alegreya_Sans_SC, Inter } from 'next/font/google'
+import { Alegreya_Sans, Inter } from 'next/font/google'
 import Footer from '@/components/site/Footer'
 import Header from '@/components/site/Header'
 import { getSite } from '@/lib/queries'
 import { SITE_URL } from '@/lib/site'
 import './styles.css'
 
-const alegreyaSans = Alegreya_Sans_SC({ weight: '800', subsets: ['latin'], variable: '--font-alegreya-sans-sc' })
+const alegreyaSans = Alegreya_Sans({ weight: '800', subsets: ['latin'], variable: '--font-alegreya-sans' })
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
 export const dynamic = 'force-dynamic'

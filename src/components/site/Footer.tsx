@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { IconRenderer } from 'payload-icon-picker/client'
+import Bolt from '@/components/site/Bolt'
 import { navigationLinks } from '@/lib/navigation'
 import { populated } from '@/lib/relations'
 import type { Site } from '@/payload-types'
@@ -89,7 +90,13 @@ export default function Footer({ site }: { site: Site }) {
           )}
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-secondary/20 pt-6 text-xs sm:flex-row sm:justify-between">
+        <div aria-hidden className="mt-12 flex items-center gap-3">
+          <span className="h-px flex-1 bg-secondary/20" />
+          <Bolt className="h-4 w-4 text-secondary/40" />
+          <span className="h-px flex-1 bg-secondary/20" />
+        </div>
+
+        <div className="mt-4 flex flex-col gap-2 text-xs sm:flex-row sm:justify-between">
           <p>
             {footerText}{' '}
             {footerLinkLabel && footerLinkUrl && (
