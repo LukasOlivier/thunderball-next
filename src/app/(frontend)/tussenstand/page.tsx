@@ -10,7 +10,11 @@ export default async function Page() {
   return (
     <main className="min-h-screen bg-zinc-50 py-24">
       <div className="mx-auto max-w-6xl px-4">
-        {site.showDisclaimer && <p className="mb-6 rounded-lg border border-amber-200 bg-amber-50 p-4 text-amber-700">Let op: Dit schema kan nog wijzigen zolang de inschrijvingen open zijn.</p>}
+        {site.showDisclaimer && (
+          <p className="mb-6 rounded-lg border border-amber-200 bg-amber-50 p-4 text-amber-700">
+            Let op: Dit schema kan nog wijzigen zolang de inschrijvingen open zijn.
+          </p>
+        )}
         <Schedule initialRows={rows} />
         <Sponsors />
       </div>

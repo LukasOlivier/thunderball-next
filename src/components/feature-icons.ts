@@ -1,4 +1,4 @@
-import { AiFillTrophy } from "react-icons/ai";
+import { AiFillTrophy } from 'react-icons/ai'
 import {
   BiAward,
   BiCalendarEvent,
@@ -9,8 +9,8 @@ import {
   BiShield,
   BiStar,
   BiTimeFive,
-} from "react-icons/bi";
-import { IoBeerOutline } from "react-icons/io5";
+} from 'react-icons/bi'
+import { IoBeerOutline } from 'react-icons/io5'
 
 export const featureIcons = {
   football: BiFootball,
@@ -24,6 +24,6 @@ export const featureIcons = {
   award: BiAward,
   shield: BiShield,
   star: BiStar,
-} as const;
+} as const
 
-export type FeatureIconName = keyof typeof featureIcons;
+export type FeatureIconName = keyof typeof featureIcons

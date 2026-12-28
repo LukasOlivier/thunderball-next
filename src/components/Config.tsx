@@ -45,13 +45,31 @@ export default function Config({ title, items, used, onAdd, onRemove, onRename, 
             ) : (
               <span>{item.name}</span>
             )}
-            {used(item) ? <small>in gebruik</small> : item.id && <button type="button" className="ws-button" onClick={() => onRemove(item)}>Verwijderen</button>}
+            {used(item) ? (
+              <small>in gebruik</small>
+            ) : (
+              item.id && (
+                <button type="button" className="ws-button" onClick={() => onRemove(item)}>
+                  Verwijderen
+                </button>
+              )
+            )}
           </li>
         ))}
       </ul>
       <div className="ws-new">
-        {!nextName && <input aria-label={`Nieuw: ${title}`} placeholder="Naam" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} />}
-        <button type="button" className="ws-button ws-primary" onClick={add}>{nextName ? `+ ${nextName}` : 'Toevoegen'}</button>
+        {!nextName && (
+          <input
+            aria-label={`Nieuw: ${title}`}
+            placeholder="Naam"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && add()}
+          />
+        )}
+        <button type="button" className="ws-button ws-primary" onClick={add}>
+          {nextName ? `+ ${nextName}` : 'Toevoegen'}
+        </button>
       </div>
     </section>
   )

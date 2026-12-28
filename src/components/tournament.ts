@@ -1,6 +1,28 @@
-export type Match = { key: string; id?: number | string; time: string; pool: string; field: string; score: string; team1: string; team2: string; slot?: number }
+export type Match = {
+  key: string
+  id?: number | string
+  time: string
+  pool: string
+  field: string
+  score: string
+  team1: string
+  team2: string
+  slot?: number
+}
 
-export const sections = ['Poule 1', 'Poule 2', 'Poule 3', 'Poule 4', 'Kwartfinale', 'Halve finale', 'Finale', 'Losers Finale', 'Verliezers kwartfinale', 'Verliezers halve finale', 'Verliezers finale']
+export const sections = [
+  'Poule 1',
+  'Poule 2',
+  'Poule 3',
+  'Poule 4',
+  'Kwartfinale',
+  'Halve finale',
+  'Finale',
+  'Losers Finale',
+  'Verliezers kwartfinale',
+  'Verliezers halve finale',
+  'Verliezers finale',
+]
 
 export function section(pool: string) {
   const name = pool.toLowerCase()
@@ -16,12 +38,22 @@ const minutes = (time: string) => {
   return m ? Number(m[1]) * 60 + Number(m[2] ?? 0) : 0
 }
 
-export const byTime = (a: Match, b: Match) => minutes(a.time) - minutes(b.time) || a.field.localeCompare(b.field) || (a.slot ?? 0) - (b.slot ?? 0)
+export const byTime = (a: Match, b: Match) =>
+  minutes(a.time) - minutes(b.time) || a.field.localeCompare(b.field) || (a.slot ?? 0) - (b.slot ?? 0)
 const byField = (a: Match, b: Match) => a.field.localeCompare(b.field) || minutes(a.time) - minutes(b.time)
 
-const bySlot = (fallback: typeof byTime) => (a: Match, b: Match) => (a.slot && b.slot ? a.slot - b.slot : fallback(a, b))
+const bySlot = (fallback: typeof byTime) => (a: Match, b: Match) =>
+  a.slot && b.slot ? a.slot - b.slot : fallback(a, b)
 
-export const knockout: [string, number][] = [['Kwartfinale', 4], ['Halve finale', 2], ['Finale', 1], ['Losers Finale', 1], ['Verliezers kwartfinale', 4], ['Verliezers halve finale', 2], ['Verliezers finale', 1]]
+export const knockout: [string, number][] = [
+  ['Kwartfinale', 4],
+  ['Halve finale', 2],
+  ['Finale', 1],
+  ['Losers Finale', 1],
+  ['Verliezers kwartfinale', 4],
+  ['Verliezers halve finale', 2],
+  ['Verliezers finale', 1],
+]
 
 export const parseScore = (score: string) => score.trim().match(/^(0|[1-9]\d?)-(0|[1-9]\d?)$/)
 
@@ -33,7 +65,11 @@ export function scoreError(m: Match) {
   return ''
 }
 
-const goals = (score: string) => score.match(/^(\d+)-(\d+)$/)?.slice(1).map(Number)
+const goals = (score: string) =>
+  score
+    .match(/^(\d+)-(\d+)$/)
+    ?.slice(1)
+    .map(Number)
 
 export function standings(matches: Match[]) {
   const table = new Map<string, { team: string; points: number; difference: number; scored: number }>()
@@ -82,7 +118,12 @@ export function fillKnockout(matches: Match[]) {
   }
 
   of('Kwartfinale').forEach((m, i) => set(m, place(i + 1, 1), place(((i + 1) % 4) + 1, 2)))
-  const consolation = [[1, 3, 2, 3], [2, 4, 3, 4], [3, 3, 4, 4], [4, 3, 1, 4]]
+  const consolation = [
+    [1, 3, 2, 3],
+    [2, 4, 3, 4],
+    [3, 3, 4, 4],
+    [4, 3, 1, 4],
+  ]
   of('Verliezers kwartfinale').forEach((m, i) => {
     const [a, b, c, d] = consolation[i] ?? []
     if (a) set(m, place(a, b), place(c, d))

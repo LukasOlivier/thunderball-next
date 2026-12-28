@@ -29,8 +29,10 @@ export function findIssues(matches: Match[], teams: { id?: string; name: string 
   }
 
   const timed = matches.filter((m) => minutes(m.time) !== null)
-  for (const [, found] of group(timed, (m) => (m.field ? [`${minutes(m.time)}|${m.field}`] : []))) add(`${found[0].field} is dubbel geboekt om ${found[0].time}`, found)
-  for (const [key, found] of group(timed, (m) => [...new Set(sides(m))].map((team) => `${minutes(m.time)}|${team}`))) add(`${name(key.split('|')[1])} speelt ${found.length} wedstrijden tegelijk om ${found[0].time}`, found)
+  for (const [, found] of group(timed, (m) => (m.field ? [`${minutes(m.time)}|${m.field}`] : [])))
+    add(`${found[0].field} is dubbel geboekt om ${found[0].time}`, found)
+  for (const [key, found] of group(timed, (m) => [...new Set(sides(m))].map((team) => `${minutes(m.time)}|${team}`)))
+    add(`${name(key.split('|')[1])} speelt ${found.length} wedstrijden tegelijk om ${found[0].time}`, found)
 
   const poules = [...new Set(poule.map((m) => section(m.pool)))]
   const members = new Map(poules.map((p) => [p, new Set(poule.filter((m) => section(m.pool) === p).flatMap(sides))]))
@@ -45,13 +47,19 @@ export function findIssues(matches: Match[], teams: { id?: string; name: string 
       if (own.length !== expected) add(`${team.name} speelt ${own.length} poule-wedstrijden, verwacht ${expected}`, own)
     }
   }
-  for (const [, found] of group(poule.filter((m) => m.team1 && m.team2 && m.team1 !== m.team2), (m) => [`${section(m.pool)}|${[m.team1, m.team2].sort().join('|')}`])) add(`${name(found[0].team1)} en ${name(found[0].team2)} spelen meer dan eens tegen elkaar`, found)
+  for (const [, found] of group(
+    poule.filter((m) => m.team1 && m.team2 && m.team1 !== m.team2),
+    (m) => [`${section(m.pool)}|${[m.team1, m.team2].sort().join('|')}`],
+  ))
+    add(`${name(found[0].team1)} en ${name(found[0].team2)} spelen meer dan eens tegen elkaar`, found)
 
   const knockout = matches.filter((m) => !section(m.pool).startsWith('Poule'))
-  for (const [key, found] of group(knockout, (m) => sides(m).map((team) => `${section(m.pool)}|${team}`))) add(`${name(key.split('|')[1])} staat meer dan eens in ${key.split('|')[0]}`, found)
+  for (const [key, found] of group(knockout, (m) => sides(m).map((team) => `${section(m.pool)}|${team}`)))
+    add(`${name(key.split('|')[1])} staat meer dan eens in ${key.split('|')[0]}`, found)
   for (const team of teams) {
     const own = knockout.filter((m) => sides(m).includes(team.id ?? ''))
-    if (new Set(own.map((m) => section(m.pool).startsWith('Verliezers'))).size > 1) add(`${team.name} staat zowel in de winnaars- als in de verliezersronde`, own)
+    if (new Set(own.map((m) => section(m.pool).startsWith('Verliezers'))).size > 1)
+      add(`${team.name} staat zowel in de winnaars- als in de verliezersronde`, own)
   }
 
   const order = [
@@ -61,7 +69,9 @@ export function findIssues(matches: Match[], teams: { id?: string; name: string 
   ]
   const inRound = (round: string) => timed.filter((m) => section(m.pool) === round)
   const after = (earlier: Match[], later: Match[]) => {
-    for (const m of later) if (earlier.some((e) => minutes(e.time)! >= minutes(m.time)!)) add(`${label(m)} start niet na de vorige ronde`, [m])
+    for (const m of later)
+      if (earlier.some((e) => minutes(e.time)! >= minutes(m.time)!))
+        add(`${label(m)} start niet na de vorige ronde`, [m])
   }
   for (const rounds of order) rounds.slice(1).forEach((round, i) => after(inRound(rounds[i]), inRound(round)))
   const groupStage = timed.filter((m) => section(m.pool).startsWith('Poule'))
