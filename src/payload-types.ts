@@ -531,6 +531,24 @@ export interface Site {
   story?: string | null;
   storyImage?: (number | null) | Media;
   sponsorsTitle?: string | null;
+  footerDescription?: string | null;
+  footerMenuTitle: string;
+  /**
+   * Datum en locatie komen uit het tabblad Hero.
+   */
+  footerLocationTitle: string;
+  footerSocialTitle: string;
+  socialLinks?:
+    | {
+        icon: {
+          name: string;
+          svg: string;
+        };
+        label: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
   instagramUrl?: string | null;
   facebookUrl?: string | null;
   footerText?: string | null;
@@ -604,6 +622,18 @@ export interface SiteSelect<T extends boolean = true> {
   story?: T;
   storyImage?: T;
   sponsorsTitle?: T;
+  footerDescription?: T;
+  footerMenuTitle?: T;
+  footerLocationTitle?: T;
+  footerSocialTitle?: T;
+  socialLinks?:
+    | T
+    | {
+        icon?: T;
+        label?: T;
+        url?: T;
+        id?: T;
+      };
   instagramUrl?: T;
   facebookUrl?: T;
   footerText?: T;

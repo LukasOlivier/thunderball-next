@@ -1,15 +1,11 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { navigationLinks } from '@/lib/navigation'
 import { populated } from '@/lib/relations'
 import type { Site } from '@/payload-types'
 
 export default function Header({ site }: { site: Site }) {
-  const links = [
-    { href: '/', label: site.navHome },
-    { href: '/#info', label: site.navInfo },
-    { href: '/#history', label: site.navHistory },
-    { href: '/tussenstand', label: site.navStandings },
-  ]
+  const links = navigationLinks(site)
   return (
     <header className="fixed inset-x-0 top-0 z-50 flex h-16 items-center bg-primary/90 px-4 backdrop-blur-sm md:px-12">
       <Link href="/">

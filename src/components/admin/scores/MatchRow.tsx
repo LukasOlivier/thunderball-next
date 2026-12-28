@@ -1,5 +1,6 @@
 import { useState, type KeyboardEvent } from 'react'
 import { isDraw, scoreError } from '../../../lib/tournament/score'
+import { normalizeTime, toClock } from '../../../lib/tournament/time'
 import type { Match } from '../../../lib/tournament/types'
 import { columns, type MatchValues, type Option } from './types'
 
@@ -36,7 +37,13 @@ export default function MatchRow({ match, teams, fields, flagged, needsWinner, o
   const warning = needsWinner && isDraw(match.score) ? 'Gelijkspel: kies zelf wie doorgaat' : ''
 
   const renderControl = (key: keyof MatchValues, label: string) => {
-    const shared = { 'data-column': key, 'aria-label': label, value: match[key], onBlur: onSave }
+    const shared = {
+      'data-column': key,
+      'data-empty': match[key] ? undefined : true,
+      'aria-label': label,
+      value: match[key],
+      onBlur: onSave,
+    }
     switch (key) {
       case 'field':
         return (
@@ -74,9 +81,11 @@ export default function MatchRow({ match, teams, fields, flagged, needsWinner, o
         return (
           <input
             {...shared}
-            onFocus={(e) => e.target.select()}
-            onChange={(e) => onEdit({ time: e.target.value })}
-            onKeyDown={handleKeyDown}
+            type="time"
+            value={toClock(match.time)}
+            onChange={(e) => onEdit({ time: normalizeTime(e.target.value) })}
+            // The arrow keys change the time here, so only Enter moves down.
+            onKeyDown={(e) => e.key === 'Enter' && moveFocus(e.currentTarget, 1)}
           />
         )
     }

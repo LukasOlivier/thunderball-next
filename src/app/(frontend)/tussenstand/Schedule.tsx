@@ -64,8 +64,8 @@ export default function Schedule({ matches, standings, labels, title, children }
   const visible = matches.filter(
     (match) => showAll || (selected === KNOCKOUT ? !isPoule(match.pool) : match.pool === selected),
   )
-  // Taken from all matches, so the columns stay put while filtering.
-  const fields = fieldsOf(matches)
+  // Only the fields of the matches on screen get a column.
+  const fields = fieldsOf(visible)
   const gridStyle = { '--fields': fields.length } as React.CSSProperties
 
   const filters = [

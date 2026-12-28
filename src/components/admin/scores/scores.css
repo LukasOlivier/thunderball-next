@@ -114,7 +114,7 @@
   width: 100%;
   height: 34px;
   padding: 0 6px;
-  border: 1px solid transparent;
+  border: 1px solid var(--theme-elevation-150);
   border-radius: 6px;
   background: transparent;
   text-overflow: ellipsis;
@@ -122,9 +122,19 @@
 .ws-matches select {
   appearance: none;
 }
+.ws-matches input[data-empty],
+.ws-matches select[data-empty] {
+  border-style: dashed;
+  border-color: var(--theme-elevation-300);
+  background: var(--soft);
+  color: var(--muted);
+}
+.ws-matches option {
+  color: var(--theme-text);
+}
 .ws-matches input:hover,
 .ws-matches select:hover {
-  border-color: var(--theme-elevation-200);
+  border-color: var(--theme-elevation-500);
 }
 .ws-matches input:focus,
 .ws-matches select:focus {
@@ -132,7 +142,7 @@
   outline-offset: -2px;
 }
 .ws-time {
-  width: 68px;
+  width: 108px;
 }
 .ws-field {
   width: 76px;

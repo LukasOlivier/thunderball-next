@@ -2,6 +2,7 @@ import { iconField } from 'payload-icon-picker'
 import type { GlobalConfig } from 'payload'
 import { anyone } from '../access/anyone'
 import { defaultFeatureIcons } from '../lib/default-feature-icons'
+import { defaultSocialIcons } from '../lib/default-social-icons'
 
 export const Site: GlobalConfig = {
   slug: 'site',
@@ -205,17 +206,67 @@ export const Site: GlobalConfig = {
               defaultValue: 'Met dank aan onze sponsors!',
             },
             {
-              name: 'instagramUrl',
-              type: 'text',
-              label: 'Instagram-URL',
-              defaultValue: 'https://www.instagram.com/thunderball_2026',
+              name: 'footerDescription',
+              type: 'textarea',
+              label: 'Footer: korte omschrijving',
+              defaultValue: 'Thunderball is een jaarlijks evenement georganiseerd door KSA Izegem.',
             },
             {
-              name: 'facebookUrl',
+              name: 'footerMenuTitle',
               type: 'text',
-              label: 'Facebook-URL',
-              defaultValue: 'https://fb.me/e/5qUhkqeeo',
+              label: 'Footer: titel boven het menu',
+              required: true,
+              defaultValue: 'Menu',
             },
+            {
+              name: 'footerLocationTitle',
+              type: 'text',
+              label: 'Footer: titel boven de locatie',
+              required: true,
+              defaultValue: 'Waar en wanneer',
+              admin: { description: 'Datum en locatie komen uit het tabblad Hero.' },
+            },
+            {
+              name: 'footerSocialTitle',
+              type: 'text',
+              label: 'Footer: titel boven de sociale media',
+              required: true,
+              defaultValue: 'Volg ons',
+            },
+            {
+              name: 'socialLinks',
+              type: 'array',
+              label: 'Sociale media',
+              labels: { singular: 'Link', plural: 'Links' },
+              fields: [
+                iconField({
+                  name: 'icon',
+                  label: 'Icoon',
+                  required: true,
+                  displayMode: 'drawer',
+                  closeOnSelect: true,
+                  admin: { position: 'main' },
+                }),
+                { name: 'label', type: 'text', label: 'Naam', required: true },
+                { name: 'url', type: 'text', label: 'URL', required: true },
+              ],
+              defaultValue: [
+                {
+                  icon: defaultSocialIcons.instagram,
+                  label: 'Instagram',
+                  url: 'https://www.instagram.com/thunderball_2026',
+                },
+                { icon: defaultSocialIcons.facebook, label: 'Facebook', url: 'https://fb.me/e/5qUhkqeeo' },
+              ],
+            },
+            // Replaced by socialLinks. Kept so that the migration can copy their values.
+            {
+              name: 'instagramUrl',
+              type: 'text',
+              defaultValue: 'https://www.instagram.com/thunderball_2026',
+              admin: { hidden: true },
+            },
+            { name: 'facebookUrl', type: 'text', defaultValue: 'https://fb.me/e/5qUhkqeeo', admin: { hidden: true } },
             { name: 'footerText', type: 'text', label: 'Footertekst', defaultValue: '© Website door' },
             { name: 'footerLinkLabel', type: 'text', label: 'Footerlink: tekst', defaultValue: 'Lukas Olivier' },
             {

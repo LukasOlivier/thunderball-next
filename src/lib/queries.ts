@@ -4,7 +4,7 @@ import { cache } from 'react'
 import { populated, relationId } from './relations'
 import { isPoule, sectionOf } from './tournament/sections'
 import { standings } from './tournament/standings'
-import { timeToMinutes } from './tournament/time'
+import { normalizeTime, timeToMinutes } from './tournament/time'
 import type { MatchResult } from './tournament/types'
 
 export type ScheduleTeam = { id: number; name: string }
@@ -62,7 +62,7 @@ export async function getSchedule(): Promise<Schedule> {
       .filter((match) => match.time)
       .map((match) => ({
         id: match.id,
-        time: match.time ?? '',
+        time: normalizeTime(match.time ?? ''),
         pool: match.pool,
         team1: toScheduleTeam(match.team1),
         team2: toScheduleTeam(match.team2),

@@ -6,6 +6,7 @@ import * as migration_20261228_094254_cms_frontend_content from './20261228_0942
 import * as migration_20261228_094827_standings_description from './20261228_094827_standings_description';
 import * as migration_20261228_095118_event_details from './20261228_095118_event_details';
 import * as migration_20261228_101801_team_view_labels from './20261228_101801_team_view_labels';
+import * as migration_20261228_102915_footer_social_links from './20261228_102915_footer_social_links';
 
 export const migrations = [
   {
@@ -46,6 +47,11 @@ export const migrations = [
   {
     up: migration_20261228_101801_team_view_labels.up,
     down: migration_20261228_101801_team_view_labels.down,
-    name: '20261228_101801_team_view_labels'
+    name: '20261228_101801_team_view_labels',
+  },
+  {
+    up: migration_20261228_102915_footer_social_links.up,
+    down: migration_20261228_102915_footer_social_links.down,
+    name: '20261228_102915_footer_social_links'
   },
 ];

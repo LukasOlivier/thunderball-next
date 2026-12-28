@@ -35,7 +35,7 @@ function findIncompleteMatches(matches: Match[], nameOf: NameOf): Issue[] {
   return matches.flatMap((m) => {
     const label = labelOf(m)
     const messages = [
-      m.time && parseTime(m.time) === null && 'ongeldig uur, gebruik bijvoorbeeld 9u40',
+      m.time && parseTime(m.time) === null && 'ongeldig uur, kies het opnieuw',
       m.time && !m.field && 'geen veld gekozen',
       !m.time && (m.field || m.score) && 'geen uur ingevuld',
       m.team1 && m.team1 === m.team2 && `${nameOf(m.team1)} speelt tegen zichzelf`,

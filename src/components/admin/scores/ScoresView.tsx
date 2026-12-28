@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation'
 import type { AdminViewServerProps, Payload } from 'payload'
 import { relationId } from '../../../lib/relations'
 import { byTime } from '../../../lib/tournament/knockout'
+import { normalizeTime } from '../../../lib/tournament/time'
 import type { Match } from '../../../payload-types'
 import ScoreSheet from './ScoreSheet'
 import type { Option, OptionCollection, StoredMatch } from './types'
@@ -15,7 +16,7 @@ async function getOptions(payload: Payload, collection: OptionCollection): Promi
 
 const toStoredMatch = (match: Match): StoredMatch => ({
   id: match.id,
-  time: match.time ?? '',
+  time: normalizeTime(match.time ?? ''),
   slot: match.slot ?? undefined,
   pool: match.pool,
   field: match.field ?? '',
