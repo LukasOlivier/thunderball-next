@@ -5,10 +5,26 @@ import { useEffect, useState } from 'react'
 import type { Schedule as ScheduleData, ScheduleMatch, ScheduleTeam } from '@/lib/queries'
 import { parseScore } from '@/lib/tournament/score'
 import { isPoule } from '@/lib/tournament/sections'
+import type { Site } from '@/payload-types'
 
+// Value of the `pool` query parameter; the visible label comes from the CMS.
 const ALL_POOLS = 'Alle'
 const REFRESH_INTERVAL = 10_000
-const headings = ['Tijd', 'Pool', 'Team 1', 'Team 2', 'Score', 'Veld']
+
+type Labels = Pick<
+  Site,
+  | 'scheduleTitle'
+  | 'liveOnLabel'
+  | 'liveOffLabel'
+  | 'allPoolsLabel'
+  | 'timeHeading'
+  | 'poolHeading'
+  | 'team1Heading'
+  | 'team2Heading'
+  | 'scoreHeading'
+  | 'fieldHeading'
+  | 'pointsSuffix'
+>
 
 function poolRank(pool: string): number {
   if (pool.includes('Halve finale')) return 2
@@ -28,16 +44,30 @@ function lostBy(score: string): [boolean, boolean] {
   return goals ? [goals[0] < goals[1], goals[1] < goals[0]] : [false, false]
 }
 
-function TeamCell({ team, points, lost }: { team?: ScheduleTeam; points?: number; lost: boolean }) {
+type TeamCellProps = { team?: ScheduleTeam; points?: number; pointsSuffix: string; lost: boolean }
+
+function TeamCell({ team, points, pointsSuffix, lost }: TeamCellProps) {
   return (
     <td className={`px-4 py-3 ${lost ? 'text-red-800' : ''}`}>
       {team?.name}
-      {points !== undefined && <span className="ml-2 text-zinc-500">({points} ptn)</span>}
+      {points !== undefined && (
+        <span className="ml-2 text-zinc-500">
+          ({points} {pointsSuffix})
+        </span>
+      )}
     </td>
   )
 }
 
-export default function Schedule({ matches, points }: ScheduleData) {
+export default function Schedule({ matches, points, labels }: ScheduleData & { labels: Labels }) {
+  const headings = [
+    labels.timeHeading,
+    labels.poolHeading,
+    labels.team1Heading,
+    labels.team2Heading,
+    labels.scoreHeading,
+    labels.fieldHeading,
+  ]
   const router = useRouter()
   const selected = useSearchParams().get('pool') ?? ALL_POOLS
   const [live, setLive] = useState(false)
@@ -62,14 +92,14 @@ export default function Schedule({ matches, points }: ScheduleData) {
   return (
     <>
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-xl font-semibold">Planning</h2>
+        <h2 className="text-xl font-semibold">{labels.scheduleTitle}</h2>
         <button
           type="button"
           aria-pressed={live}
           onClick={() => setLive(!live)}
           className={`rounded-md px-4 py-2 text-sm ${live ? 'bg-green-600 text-white' : 'bg-zinc-200'}`}
         >
-          Live updates {live ? 'aan' : 'uit'}
+          {live ? labels.liveOnLabel : labels.liveOffLabel}
         </button>
       </div>
       <div className="mb-6 flex gap-1 overflow-x-auto border-b">
@@ -81,7 +111,7 @@ export default function Schedule({ matches, points }: ScheduleData) {
             onClick={() => selectPool(pool)}
             className={`whitespace-nowrap px-4 py-2 text-sm ${pool === selected ? 'border-b-2 border-zinc-900 font-medium' : 'text-zinc-600'}`}
           >
-            {pool}
+            {pool === ALL_POOLS ? labels.allPoolsLabel : pool}
           </button>
         ))}
       </div>
@@ -89,8 +119,8 @@ export default function Schedule({ matches, points }: ScheduleData) {
         <table className="w-full whitespace-nowrap text-left">
           <thead className="bg-zinc-50 text-xs text-zinc-500">
             <tr>
-              {headings.map((heading) => (
-                <th key={heading} className="px-4 py-3">
+              {headings.map((heading, i) => (
+                <th key={i} className="px-4 py-3">
                   {heading}
                 </th>
               ))}
@@ -103,8 +133,18 @@ export default function Schedule({ matches, points }: ScheduleData) {
                 <tr key={match.id}>
                   <td className="px-4 py-3 font-medium">{match.time}</td>
                   <td className="px-4 py-3 text-zinc-500">{match.pool}</td>
-                  <TeamCell team={match.team1} points={pointsOf(match.team1)} lost={lost1} />
-                  <TeamCell team={match.team2} points={pointsOf(match.team2)} lost={lost2} />
+                  <TeamCell
+                    team={match.team1}
+                    points={pointsOf(match.team1)}
+                    pointsSuffix={labels.pointsSuffix}
+                    lost={lost1}
+                  />
+                  <TeamCell
+                    team={match.team2}
+                    points={pointsOf(match.team2)}
+                    pointsSuffix={labels.pointsSuffix}
+                    lost={lost2}
+                  />
                   <td className="px-4 py-3">{match.score || '—'}</td>
                   <td className="px-4 py-3">{match.field}</td>
                 </tr>

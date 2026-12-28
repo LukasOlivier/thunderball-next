@@ -2,14 +2,14 @@ import Image from 'next/image'
 import { populated } from '@/lib/relations'
 import type { Site } from '@/payload-types'
 
-type Props = Pick<Site, 'storyTitle' | 'story' | 'storyImage'>
+type Props = Pick<Site, 'storyLabel' | 'storyTitle' | 'story' | 'storyImage'>
 
-export default function Story({ storyTitle, story, storyImage }: Props) {
+export default function Story({ storyLabel, storyTitle, story, storyImage }: Props) {
   const image = populated(storyImage)
   return (
     <section id="history" className="mx-auto flex max-w-screen-xl flex-col items-center gap-8 px-4 py-24 md:flex-row">
       <div className="md:w-2/3">
-        <span className="text-sm font-medium uppercase tracking-wider">Ons Verhaal</span>
+        {storyLabel && <span className="text-sm font-medium uppercase tracking-wider">{storyLabel}</span>}
         <h2 className="mb-6 mt-4 text-3xl font-bold text-primary md:text-4xl">{storyTitle}</h2>
         <p className="whitespace-pre-line text-lg leading-relaxed">{story}</p>
       </div>

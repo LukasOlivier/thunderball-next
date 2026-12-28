@@ -216,7 +216,6 @@ export interface User {
 export interface Media {
   id: number;
   alt: string;
-  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -407,7 +406,6 @@ export interface UsersSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
-  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -478,12 +476,28 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface Site {
   id: number;
+  siteTitle: string;
+  siteDescription?: string | null;
+  /**
+   * Leeg: de hero-afbeelding wordt gebruikt.
+   */
+  shareImage?: (number | null) | Media;
+  /**
+   * Leeg: het standaardlogo wordt gebruikt.
+   */
+  logo?: (number | null) | Media;
+  navHome: string;
+  navInfo: string;
+  navHistory: string;
+  navStandings: string;
+  heroTitle: string;
+  organisation?: string | null;
+  heroText?: string | null;
   heroImage?: (number | null) | Media;
   date?: string | null;
   registrationLink?: string | null;
-  instagramUrl?: string | null;
-  facebookUrl?: string | null;
-  showDisclaimer?: boolean | null;
+  registrationLabel: string;
+  featuresTitle?: string | null;
   features?:
     | {
         icon: {
@@ -495,9 +509,30 @@ export interface Site {
         id?: string | null;
       }[]
     | null;
+  storyLabel?: string | null;
   storyTitle?: string | null;
   story?: string | null;
   storyImage?: (number | null) | Media;
+  sponsorsTitle?: string | null;
+  instagramUrl?: string | null;
+  facebookUrl?: string | null;
+  footerText?: string | null;
+  footerLinkLabel?: string | null;
+  footerLinkUrl?: string | null;
+  standingsTitle: string;
+  showDisclaimer?: boolean | null;
+  disclaimerText?: string | null;
+  scheduleTitle?: string | null;
+  liveOnLabel: string;
+  liveOffLabel: string;
+  allPoolsLabel: string;
+  timeHeading: string;
+  poolHeading: string;
+  team1Heading: string;
+  team2Heading: string;
+  scoreHeading: string;
+  fieldHeading: string;
+  pointsSuffix: string;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -506,12 +541,22 @@ export interface Site {
  * via the `definition` "site_select".
  */
 export interface SiteSelect<T extends boolean = true> {
+  siteTitle?: T;
+  siteDescription?: T;
+  shareImage?: T;
+  logo?: T;
+  navHome?: T;
+  navInfo?: T;
+  navHistory?: T;
+  navStandings?: T;
+  heroTitle?: T;
+  organisation?: T;
+  heroText?: T;
   heroImage?: T;
   date?: T;
   registrationLink?: T;
-  instagramUrl?: T;
-  facebookUrl?: T;
-  showDisclaimer?: T;
+  registrationLabel?: T;
+  featuresTitle?: T;
   features?:
     | T
     | {
@@ -520,9 +565,30 @@ export interface SiteSelect<T extends boolean = true> {
         description?: T;
         id?: T;
       };
+  storyLabel?: T;
   storyTitle?: T;
   story?: T;
   storyImage?: T;
+  sponsorsTitle?: T;
+  instagramUrl?: T;
+  facebookUrl?: T;
+  footerText?: T;
+  footerLinkLabel?: T;
+  footerLinkUrl?: T;
+  standingsTitle?: T;
+  showDisclaimer?: T;
+  disclaimerText?: T;
+  scheduleTitle?: T;
+  liveOnLabel?: T;
+  liveOffLabel?: T;
+  allPoolsLabel?: T;
+  timeHeading?: T;
+  poolHeading?: T;
+  team1Heading?: T;
+  team2Heading?: T;
+  scoreHeading?: T;
+  fieldHeading?: T;
+  pointsSuffix?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

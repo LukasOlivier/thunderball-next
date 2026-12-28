@@ -1,12 +1,12 @@
 import Image from 'next/image'
-import { getSponsors } from '@/lib/queries'
+import { getSite, getSponsors } from '@/lib/queries'
 import { populated } from '@/lib/relations'
 
 export default async function Sponsors() {
-  const sponsors = await getSponsors()
+  const [{ sponsorsTitle }, sponsors] = await Promise.all([getSite(), getSponsors()])
   return (
     <section className="mx-auto w-full max-w-screen-xl px-4 py-24">
-      <h2 className="mb-6 text-3xl font-bold text-primary md:text-4xl">Met dank aan onze sponsors!</h2>
+      {sponsorsTitle && <h2 className="mb-6 text-3xl font-bold text-primary md:text-4xl">{sponsorsTitle}</h2>}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
         {sponsors.map((sponsor) => {
           const logo = populated(sponsor.logo)

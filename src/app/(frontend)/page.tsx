@@ -8,9 +8,14 @@ export default async function Home() {
   const site = await getSite()
   return (
     <main>
-      <Hero heroImage={site.heroImage} date={site.date} registrationLink={site.registrationLink} />
-      <Features features={site.features} />
-      <Story storyTitle={site.storyTitle} story={site.story} storyImage={site.storyImage} />
+      <Hero site={site} />
+      <Features featuresTitle={site.featuresTitle} features={site.features} />
+      <Story
+        storyLabel={site.storyLabel}
+        storyTitle={site.storyTitle}
+        story={site.story}
+        storyImage={site.storyImage}
+      />
       <Sponsors />
     </main>
   )

@@ -1,11 +1,11 @@
 import { IconRenderer } from 'payload-icon-picker/client'
 import type { Site } from '@/payload-types'
 
-export default function Features({ features }: Pick<Site, 'features'>) {
+export default function Features({ featuresTitle, features }: Pick<Site, 'featuresTitle' | 'features'>) {
   return (
     <section id="info" className="bg-secondary/20 px-4 py-24">
       <div className="mx-auto max-w-screen-xl">
-        <h2 className="mb-6 text-3xl font-bold text-primary md:text-4xl">Praktische Informatie</h2>
+        {featuresTitle && <h2 className="mb-6 text-3xl font-bold text-primary md:text-4xl">{featuresTitle}</h2>}
         <div className="grid gap-8 text-center md:grid-cols-3">
           {features?.map((feature, i) => (
             <div

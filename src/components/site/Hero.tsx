@@ -2,9 +2,9 @@ import Image from 'next/image'
 import { populated } from '@/lib/relations'
 import type { Site } from '@/payload-types'
 
-type Props = Pick<Site, 'heroImage' | 'date' | 'registrationLink'>
-
-export default function Hero({ heroImage, date, registrationLink }: Props) {
+export default function Hero({ site }: { site: Site }) {
+  const { heroImage, date, organisation, heroTitle, heroText, registrationLink, registrationLabel } = site
+  const eyebrow = [date, organisation].filter(Boolean).join(' · ')
   return (
     <section className="relative flex min-h-[90vh] items-center overflow-hidden bg-[#1d2038] pt-16">
       <Image
@@ -17,9 +17,9 @@ export default function Hero({ heroImage, date, registrationLink }: Props) {
       />
       <div className="absolute inset-0 bg-gradient-to-r from-[#1d2038]/95 via-[#1d2038]/75 to-[#1d2038]/40 md:to-[#1d2038]/15" />
       <div className="relative flex w-full flex-col items-start gap-6 px-4 py-16 text-secondary md:px-14">
-        <span className="text-sm font-bold uppercase tracking-widest">{date ? `${date} · ` : ''}KSA Izegem</span>
-        <h1 className="title text-5xl leading-none sm:text-8xl">Thunderball</h1>
-        <p>Verzamel je ploeg van 5 tot 8 spelers en strijd mee voor de beker.</p>
+        {eyebrow && <span className="text-sm font-bold uppercase tracking-widest">{eyebrow}</span>}
+        <h1 className="title text-5xl leading-none sm:text-8xl">{heroTitle}</h1>
+        {heroText && <p className="whitespace-pre-line">{heroText}</p>}
         {registrationLink && (
           <a
             href={registrationLink}
@@ -27,7 +27,7 @@ export default function Hero({ heroImage, date, registrationLink }: Props) {
             rel="noopener noreferrer"
             className="inline-block rounded-lg bg-secondary px-8 py-4 text-lg font-bold text-primary transition hover:bg-white"
           >
-            Schrijf je ploeg in
+            {registrationLabel}
           </a>
         )}
       </div>
