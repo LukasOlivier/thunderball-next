@@ -76,7 +76,31 @@ export const Site: GlobalConfig = {
               defaultValue: 'Verzamel je ploeg van 5 tot 8 spelers en strijd mee voor de beker.',
             },
             { name: 'heroImage', type: 'upload', relationTo: 'media' },
-            { name: 'date', type: 'text', label: 'Datum' },
+            {
+              name: 'date',
+              type: 'text',
+              label: 'Datum',
+              admin: { description: 'De tekst boven de titel.' },
+            },
+            {
+              name: 'eventStart',
+              type: 'date',
+              label: 'Start van het evenement',
+              admin: {
+                date: { pickerAppearance: 'dayAndTime', displayFormat: 'dd/MM/yyyy HH:mm', timeFormat: 'HH:mm' },
+                description:
+                  'Vanaf dit moment verwijst de knop naar de tussenstand in plaats van de inschrijving. Ook gebruikt door zoekmachines.',
+              },
+            },
+            {
+              name: 'locationName',
+              type: 'text',
+              label: 'Locatie: naam',
+              admin: { description: 'Voor zoekmachines.' },
+            },
+            { name: 'locationStreet', type: 'text', label: 'Locatie: straat en nummer' },
+            { name: 'locationPostalCode', type: 'text', label: 'Locatie: postcode' },
+            { name: 'locationCity', type: 'text', label: 'Locatie: gemeente' },
             { name: 'registrationLink', type: 'text', label: 'Registratielink' },
             {
               name: 'registrationLabel',
@@ -84,6 +108,13 @@ export const Site: GlobalConfig = {
               label: 'Tekst op de inschrijfknop',
               required: true,
               defaultValue: 'Schrijf je ploeg in',
+            },
+            {
+              name: 'standingsButtonLabel',
+              type: 'text',
+              label: 'Tekst op de knop na de start',
+              required: true,
+              defaultValue: 'Bekijk de tussenstand',
             },
           ],
         },

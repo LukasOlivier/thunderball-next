@@ -4,6 +4,7 @@ import * as migration_20261227_170100_migrate_feature_icon_to_json from './20261
 import * as migration_20261228_093009_sync_schema from './20261228_093009_sync_schema';
 import * as migration_20261228_094254_cms_frontend_content from './20261228_094254_cms_frontend_content';
 import * as migration_20261228_094827_standings_description from './20261228_094827_standings_description';
+import * as migration_20261228_095118_event_details from './20261228_095118_event_details';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20261228_094827_standings_description.up,
     down: migration_20261228_094827_standings_description.down,
-    name: '20261228_094827_standings_description'
+    name: '20261228_094827_standings_description',
+  },
+  {
+    up: migration_20261228_095118_event_details.up,
+    down: migration_20261228_095118_event_details.down,
+    name: '20261228_095118_event_details'
   },
 ];

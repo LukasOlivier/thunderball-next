@@ -1,9 +1,13 @@
 import Image from 'next/image'
+import Link from 'next/link'
+import { hasStarted } from '@/lib/event'
 import { populated } from '@/lib/relations'
 import type { Site } from '@/payload-types'
 
 export default function Hero({ site }: { site: Site }) {
   const { heroImage, date, organisation, heroTitle, heroText, registrationLink, registrationLabel } = site
+  const buttonClass =
+    'inline-block rounded-lg bg-secondary px-8 py-4 text-lg font-bold text-primary transition hover:bg-white'
   const eyebrow = [date, organisation].filter(Boolean).join(' · ')
   return (
     <section className="relative flex min-h-[90vh] items-center overflow-hidden bg-[#1d2038] pt-16">
@@ -20,15 +24,16 @@ export default function Hero({ site }: { site: Site }) {
         {eyebrow && <span className="text-sm font-bold uppercase tracking-widest">{eyebrow}</span>}
         <h1 className="title text-5xl leading-none sm:text-8xl">{heroTitle}</h1>
         {heroText && <p className="whitespace-pre-line">{heroText}</p>}
-        {registrationLink && (
-          <a
-            href={registrationLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block rounded-lg bg-secondary px-8 py-4 text-lg font-bold text-primary transition hover:bg-white"
-          >
-            {registrationLabel}
-          </a>
+        {hasStarted(site.eventStart) ? (
+          <Link href="/tussenstand" className={buttonClass}>
+            {site.standingsButtonLabel}
+          </Link>
+        ) : (
+          registrationLink && (
+            <a href={registrationLink} target="_blank" rel="noopener noreferrer" className={buttonClass}>
+              {registrationLabel}
+            </a>
+          )
         )}
       </div>
     </section>

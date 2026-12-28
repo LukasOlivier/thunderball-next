@@ -496,9 +496,24 @@ export interface Site {
   organisation?: string | null;
   heroText?: string | null;
   heroImage?: (number | null) | Media;
+  /**
+   * De tekst boven de titel.
+   */
   date?: string | null;
+  /**
+   * Vanaf dit moment verwijst de knop naar de tussenstand in plaats van de inschrijving. Ook gebruikt door zoekmachines.
+   */
+  eventStart?: string | null;
+  /**
+   * Voor zoekmachines.
+   */
+  locationName?: string | null;
+  locationStreet?: string | null;
+  locationPostalCode?: string | null;
+  locationCity?: string | null;
   registrationLink?: string | null;
   registrationLabel: string;
+  standingsButtonLabel: string;
   featuresTitle?: string | null;
   features?:
     | {
@@ -560,8 +575,14 @@ export interface SiteSelect<T extends boolean = true> {
   heroText?: T;
   heroImage?: T;
   date?: T;
+  eventStart?: T;
+  locationName?: T;
+  locationStreet?: T;
+  locationPostalCode?: T;
+  locationCity?: T;
   registrationLink?: T;
   registrationLabel?: T;
+  standingsButtonLabel?: T;
   featuresTitle?: T;
   features?:
     | T
