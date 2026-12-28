@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
     remotePatterns: [{ protocol: 'https', hostname: '**.public.blob.vercel-storage.com' }],
     localPatterns: [
       {
+        pathname: '/images/**',
+      },
+      {
         pathname: '/api/media/file/**',
       },
     ],
